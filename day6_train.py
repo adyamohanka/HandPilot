@@ -20,7 +20,7 @@ def feats(d):
 Xtr, ytr = feats(train), train["label"].values
 Xte, yte = feats(test), test["label"].values
 
-model = RandomForestClassifier(n_estimators=200, random_state=42)
+model = RandomForestClassifier(n_estimators=60, random_state=42)
 model.fit(Xtr, ytr)
 
 pred = model.predict(Xte)
@@ -29,7 +29,7 @@ print("Accuracy:", accuracy_score(yte, pred))
 print(classification_report(yte, pred))
 print(confusion_matrix(yte, pred))
 
-final = RandomForestClassifier(n_estimators=200, random_state=42)
+final = RandomForestClassifier(n_estimators=60, random_state=42)
 final.fit(feats(df), df["label"].values)
 joblib.dump(final, "gesture_model.pkl")
 print("saved gesture_model.pkl (trained on all data)")
